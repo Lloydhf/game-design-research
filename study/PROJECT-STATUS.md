@@ -1,4 +1,35 @@
-# Project status — 8 October 2026
+# One gap, one instruction, two timings
+
+**Design review · 15 December 2026** · [Pilot protocol v0.1](PROTOCOL.md) · [Return to the essay overview](../README.md)
+
+The proposed test asks when to teach a movement. In [DASHER Rush 0.11.4](https://github.com/Lloydhf/Dasher#try-the-current-build), a keyboard player can press **Q** to Dash. In [Circuit 0.13](https://github.com/Lloydhf/Dasher/blob/main/docs/PORTFOLIO.md), that player may have chosen Glide, Double Jump or Wall Jump instead. An instruction to Dash would be useless for those players, however well it was timed.
+
+The candidate test is a separate, single-player segment inspired by Rush. Give everyone the same Dash, one approach and one marked landing. Remove the ability picker, alternative paths, upgrades, opponents and race rewards. The prototype and both study versions still need to be built.
+
+## What the player would see
+
+Use the same short prompt, **“Press Q to dash forward across the gap.”** This is draft wording for a keyboard build. The study clock starts with the first instruction or movement control, whichever comes first.
+
+| Moment | A · Before movement | B · At the point of use |
+| --- | --- | --- |
+| Start | Show the prompt, then enable movement. Reading time counts. | Enable movement and start the clock. |
+| Safe approach | The path to the gap stays clear. | Show the same prompt once at the marked approach. |
+| At the gap | The player chooses when to Dash. | The player chooses when to Dash. |
+| After a fall | Count one reset. Keep the clock running. | Use the same reset and clock rules. |
+| End | Stop at the target, withdrawal or 300 seconds. | Use the same stopping rule. |
+
+The key risk is **repeated exposure**. If walking back into the approach shows the prompt again, a player who falls three times in B can receive extra teaching. The draft therefore shows the prompt once per session in both conditions. A second risk is the amount of time during which a player can move. Before testing, check that the same display duration and input lock apply wherever the prompt appears.
+
+## Checks before inviting anyone
+
+1. Verify that every route crosses the approach zone and that a normal jump alone cannot bypass the intended move. Confirm that the prompt leaves the gap and target visible.
+2. Freeze the wording, display duration, input lock, spawn point, trigger boundary and target in a dated build. Record the commit and any protocol amendment before recruitment.
+3. Walk through a fall, re-entry and a finish at exactly 300 seconds. A fall should produce a single failure. Re-entry should not reset the clock or repeat the prompt.
+4. Check the [data dictionary](DATA-DICTIONARY.md) against the build. A finish with a hint remains a completed run but does not count as independent success. Keep the assigned condition if a player quits before reaching the prompt.
+
+This is a proposal for a future build. The published Rush game, automated Circuit runs and synthetic analysis tests supply **no participant observations**. The [study protocol](PROTOCOL.md) remains unchanged.
+
+## Earlier design review · 8 October 2026
 
 The Unity repository has developed from a movement exercise into two playable prototypes: **Polar Relay**, using magnets and a ball, and **SHIFT — Mass Protocol**, using light/heavy robot modes and route preparation. SHIFT v0.2 now adds eight campaign levels, weight-driven lifts, collectible cores, stars, local progress and a separate three-level portfolio tour. The original exercises and v0.1 scenes remain available.
 

@@ -2,11 +2,11 @@
 
 **How should a parkour game teach its movement?**
 
-A literature-based game design essay and a proposed pilot study for [Kuzey's portfolio](https://github.com/Lloydhf). The practical setting is a short, standalone section inspired by [DASHER](https://github.com/Lloydhf/Dasher). The separate [Unity project now includes SHIFT and Polar Relay](https://github.com/Lloydhf/unity-movement-lab); it remains a possible future testbed, not an executed version of this study.
+Imagine approaching a gap in [DASHER](https://github.com/Lloydhf/Dasher). Would you remember how to Dash if the game explained it at the start, or would the same words help more at the edge of the gap?
 
-**Status:** research proposal and design essay, 20 September 2026. No participant study has been run. No original empirical findings, retention gains or peer review are claimed. The A/B variants described here are not yet implemented in either game.
+**[Read the Turkish essay](paper/ilk-bes-dakika.md)** · **[Compare the two proposed runs](study/PROJECT-STATUS.md)** · [Pilot protocol](study/PROTOCOL.md)
 
-**Project review, 8 October 2026:** SHIFT now has eight campaign levels, weight-driven lifts, stars and a separate portfolio tour. No new participant evidence is available; the essay and pilot protocol remain unchanged. [What the prototypes add to future study preparation](study/PROJECT-STATUS.md).
+The essay and pilot proposal date from 20 September 2026. The **15 December design review** uses the difference between Rush and Circuit to narrow the task to one gap and one fixed ability. The two study versions still need to be built. There have been no participant sessions.
 
 ## Abstract
 
@@ -31,7 +31,7 @@ node analysis/summarize.cjs data/template.json
 
 The template is deliberately empty. Synthetic rows exist only inside tests and must never be presented as participant results. Real participant-level files belong outside this repository; publish only consented, appropriately aggregated results.
 
-The five automated analysis tests passed again during the 8 October 2026 review. GitHub Actions also runs them on pushes and pull requests. These checks validate the analysis utility, not the study hypothesis.
+All nine [analysis tests](analysis/summarize.test.cjs) passed on 15 December 2026. New checks cover a finish exactly at 300 seconds and private inputs. If a file is unreadable or contains malformed JSON, the tool now reports the problem without echoing the local path or a fragment of a session. GitHub Actions reruns the checks on pushes and pull requests.
 
 ## Contribution and authorship
 

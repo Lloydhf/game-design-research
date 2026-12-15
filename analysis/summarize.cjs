@@ -42,4 +42,28 @@ function summarize(rows) {
   return {status:rows.length?'Descriptive pilot summary; not causal proof.':'No participant data. No study results.',groups,difference_B_minus_A:groups.A.n && groups.B.n ? groups.B.completion_rate-groups.A.completion_rate:null};
 }
 module.exports={summarize,wilson};
-if(require.main===module){try{if(!process.argv[2])throw new Error('Usage: node analysis/summarize.cjs path/to/private-sessions.json');console.log(JSON.stringify(summarize(JSON.parse(fs.readFileSync(process.argv[2],'utf8'))),null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
+
+function readSessions(file) {
+  // Node's native errors can include the operator's path or a fragment of a private session.
+  let text;
+  try {
+    text = fs.readFileSync(file, 'utf8');
+  } catch {
+    throw new Error('Could not read the input file. Check its location and permissions.');
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error('Invalid JSON. Check the input against data/template.json.');
+  }
+}
+
+if (require.main === module) {
+  try {
+    if (!process.argv[2]) throw new Error('Usage: node analysis/summarize.cjs path/to/private-sessions.json');
+    console.log(JSON.stringify(summarize(readSessions(process.argv[2])), null, 2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
