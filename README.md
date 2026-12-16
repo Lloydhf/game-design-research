@@ -2,7 +2,7 @@
 
 **How should a parkour game teach its movement?**
 
-Imagine approaching a gap in [DASHER](https://github.com/Lloydhf/Dasher). Would you remember how to Dash if the game explained it at the start, or would the same words help more at the edge of the gap?
+Imagine approaching a gap in [DASHER](https://github.com/Lloydhf/Lloydhf/blob/main/projects/dasher/README.md#crystal-run). Would you remember how to Dash if the game explained it at the start, or would the same words help more at the edge of the gap?
 
 **[Read the Turkish essay](paper/ilk-bes-dakika.md)** · **[Compare the two proposed runs](study/PROJECT-STATUS.md)** · [Pilot protocol](study/PROTOCOL.md)
 
